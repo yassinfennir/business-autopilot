@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusinessAutopilot — AI Assistant for Small Businesses | €29/month</title>
+<meta name="description" content="AI handles your customer messages, booking, social media, and follow-ups. Starting at €29/month. Join 50+ businesses already on autopilot.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --emerald:#10b981;--emerald-dark:#059669;--emerald-glow:rgba(16,185,129,.15);
+  --bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--bg4:#222222;
+  --text:#e5e5e5;--text-dim:#999;--white:#fff;
+  --radius:12px;--radius-lg:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--emerald);text-decoration:none;transition:color .2s}
+a:hover{color:var(--emerald-dark)}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(16,185,129,.1);padding:16px 0;transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:0 24px}
+.nav-logo{font-weight:800;font-size:1.2rem;color:var(--white);display:flex;align-items:center;gap:8px}
+.nav-logo span{color:var(--emerald)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--text-dim);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--emerald)}
+.nav-cta{background:var(--emerald)!important;color:var(--bg)!important;padding:8px 20px;border-radius:8px;font-weight:600;font-size:.85rem}
+.nav-cta:hover{background:var(--emerald-dark)!important}
+.mobile-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(16,185,129,.08) 0%,transparent 50%);animation:heroPulse 8s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--emerald-glow);border:1px solid rgba(16,185,129,.3);color:var(--emerald);padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:28px;animation:fadeUp .6s ease}
+.hero-badge .dot{width:8px;height:8px;background:var(--emerald);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;color:var(--white);margin-bottom:20px;animation:fadeUp .6s ease .1s both}
+.hero h1 span{background:linear-gradient(135deg,var(--emerald),#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-dim);max-width:620px;margin:0 auto 36px;animation:fadeUp .6s ease .2s both}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s ease .3s both}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:10px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:all .25s}
+.btn-primary{background:var(--emerald);color:var(--bg)}
+.btn-primary:hover{background:var(--emerald-dark);transform:translateY(-2px);box-shadow:0 8px 30px rgba(16,185,129,.3);color:var(--bg)}
+.btn-secondary{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.15)}
+.btn-secondary:hover{border-color:var(--emerald);color:var(--emerald);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:56px;animation:fadeUp .6s ease .4s both}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:2rem;font-weight:800;color:var(--white)}
+.hero-stat .num span{color:var(--emerald)}
+.hero-stat .label{font-size:.8rem;color:var(--text-dim);margin-top:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:100px 0}
+.section-tag{display:inline-block;background:var(--emerald-glow);color:var(--emerald);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:var(--white);margin-bottom:16px}
+.section-sub{color:var(--text-dim);font-size:1.05rem;max-width:600px}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header .section-sub{margin:0 auto}
+
+/* FEATURES */
+.features-section{background:var(--bg)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.feature-card{background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-lg);padding:36px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card:hover{border-color:rgba(16,185,129,.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.feature-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--emerald),transparent);opacity:0;transition:opacity .3s}
+.feature-card:hover::after{opacity:1}
+.feature-icon{width:52px;height:52px;border-radius:14px;background:var(--emerald-glow);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+.feature-card h3{font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:10px}
+.feature-card p{color:var(--text-dim);font-size:.95rem;line-height:1.7}
+
+/* HOW IT WORKS */
+.how-section{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.steps::before{content:'';position:absolute;top:42px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,var(--emerald),rgba(16,185,129,.2),var(--emerald));display:block}
+.step{text-align:center;position:relative;z-index:2}
+.step-num{width:84px;height:84px;border-radius:50%;background:var(--bg);border:3px solid var(--emerald);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--emerald);margin:0 auto 24px;position:relative}
+.step-num::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(16,185,129,.15);animation:stepPulse 3s ease-in-out infinite}
+@keyframes stepPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.15);opacity:0}}
+.step h3{font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:10px}
+.step p{color:var(--text-dim);font-size:.95rem}
+
+/* ROI */
+.roi-section{background:var(--bg);position:relative;overflow:hidden}
+.roi-card{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(16,185,129,.02));border:1px solid rgba(16,185,129,.2);border-radius:var(--radius-lg);padding:60px;text-align:center;position:relative}
+.roi-card::before{content:'';position:absolute;inset:0;border-radius:var(--radius-lg);background:radial-gradient(circle at 50% 0%,rgba(16,185,129,.1),transparent 60%)}
+.roi-vs{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;margin:40px 0}
+.roi-box{padding:32px 48px;border-radius:var(--radius);text-align:center}
+.roi-box.bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.roi-box.good{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)}
+.roi-box .amount{font-size:2.4rem;font-weight:800;margin-bottom:4px}
+.roi-box.bad .amount{color:#ef4444}
+.roi-box.good .amount{color:var(--emerald)}
+.roi-box .desc{color:var(--text-dim);font-size:.9rem}
+.roi-arrow{font-size:2rem;color:var(--emerald)}
+.roi-result{font-size:1.3rem;font-weight:700;color:var(--emerald);margin-top:8px}
+
+/* PRICING */
+.pricing-section{background:var(--bg2)}
+.annual-toggle{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:48px;font-size:.95rem;color:var(--text-dim)}
+.toggle-switch{width:52px;height:28px;background:var(--bg4);border-radius:50px;position:relative;cursor:pointer;transition:background .3s;border:2px solid rgba(255,255,255,.1)}
+.toggle-switch.active{background:var(--emerald);border-color:var(--emerald)}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--white);border-radius:50%;transition:transform .3s}
+.toggle-switch.active::after{transform:translateX(24px)}
+.save-badge{background:var(--emerald);color:var(--bg);padding:2px 10px;border-radius:50px;font-size:.75rem;font-weight:700}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:stretch}
+.price-card{background:var(--bg);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-lg);padding:40px;position:relative;transition:all .3s;display:flex;flex-direction:column}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.popular{border-color:var(--emerald);box-shadow:0 0 40px rgba(16,185,129,.1)}
+.popular-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--emerald);color:var(--bg);padding:6px 20px;border-radius:50px;font-size:.8rem;font-weight:700}
+.price-card .tier{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--emerald);margin-bottom:8px}
+.price-card .price{font-size:3rem;font-weight:800;color:var(--white);margin-bottom:4px;display:flex;align-items:baseline;gap:4px}
+.price-card .price .currency{font-size:1.4rem;color:var(--text-dim)}
+.price-card .price .period{font-size:1rem;font-weight:400;color:var(--text-dim)}
+.price-card .annual-price{font-size:.85rem;color:var(--text-dim);margin-bottom:20px;min-height:20px}
+.price-card .desc{color:var(--text-dim);font-size:.95rem;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.06)}
+.price-features{list-style:none;margin-bottom:32px;flex:1}
+.price-features li{padding:8px 0;color:var(--text);font-size:.9rem;display:flex;align-items:flex-start;gap:10px}
+.price-features li::before{content:'';display:inline-block;width:18px;height:18px;min-width:18px;border-radius:50%;background:rgba(16,185,129,.15);position:relative;margin-top:3px}
+.price-features li::after{content:'';position:absolute}
+.check{color:var(--emerald);font-weight:700;min-width:18px;text-align:center;margin-top:1px}
+.price-card .btn{width:100%;justify-content:center;text-align:center}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--bg)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.testimonial{background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-lg);padding:32px;transition:all .3s}
+.testimonial:hover{border-color:rgba(16,185,129,.2)}
+.testimonial-stars{color:#fbbf24;font-size:1rem;margin-bottom:16px;letter-spacing:2px}
+.testimonial-text{color:var(--text);font-size:.95rem;line-height:1.8;margin-bottom:20px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--emerald-glow);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--emerald);font-size:1.1rem}
+.testimonial-name{font-weight:700;color:var(--white);font-size:.9rem}
+.testimonial-role{color:var(--text-dim);font-size:.8rem}
+
+/* FAQ */
+.faq-section{background:var(--bg2)}
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06)}
+.faq-q{width:100%;background:none;border:none;color:var(--white);font-size:1.05rem;font-weight:600;padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.faq-q:hover{color:var(--emerald)}
+.faq-icon{font-size:1.5rem;color:var(--emerald);transition:transform .3s;min-width:24px;text-align:center}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:24px}
+.faq-a p{color:var(--text-dim);font-size:.95rem;line-height:1.7}
+
+/* CTA */
+.cta-section{background:var(--bg);padding:120px 0}
+.cta-card{background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(16,185,129,.03));border:1px solid rgba(16,185,129,.25);border-radius:var(--radius-lg);padding:80px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:rgba(16,185,129,.05);filter:blur(60px)}
+.cta-card h2{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;color:var(--white);margin-bottom:16px}
+.cta-card p{color:var(--text-dim);font-size:1.1rem;max-width:520px;margin:0 auto 36px}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-contact{color:var(--text-dim);margin-top:24px;font-size:.9rem}
+.cta-contact a{color:var(--emerald)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding:48px 0 32px}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px}
+.footer-brand .logo{font-weight:800;font-size:1.1rem;color:var(--white);margin-bottom:8px}
+.footer-brand .logo span{color:var(--emerald)}
+.footer-brand p{color:var(--text-dim);font-size:.85rem;max-width:300px;line-height:1.6}
+.footer-links{display:flex;gap:48px}
+.footer-col h4{color:var(--white);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.footer-col a{display:block;color:var(--text-dim);font-size:.85rem;padding:4px 0;transition:color .2s}
+.footer-col a:hover{color:var(--emerald)}
+.footer-bottom{text-align:center;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);color:var(--text-dim);font-size:.8rem}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.98);flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid rgba(16,185,129,.1)}
+  .nav-links.open{display:flex}
+  .mobile-toggle{display:block}
+  .hero-stats{gap:24px}
+  .steps{grid-template-columns:1fr;gap:48px}
+  .steps::before{display:none}
+  .roi-vs{gap:20px}
+  .roi-box{padding:24px 32px}
+  .cta-card{padding:48px 28px}
+  .footer-inner{flex-direction:column;align-items:center;text-align:center}
+  .footer-links{gap:32px}
+  .pricing-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2rem}
+  .hero-stats{flex-direction:column;gap:16px}
+  .roi-box .amount{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Business<span>Autopilot</span></div>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me/358466109064" class="nav-cta">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> Now accepting new businesses</div>
+      <h1>Your Business on <span>Autopilot</span> — €29/month</h1>
+      <p>AI handles your customer messages, booking, social media, and follow-ups — while you focus on what matters.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/358466109064" class="btn btn-primary">Start Free Trial &rarr;</a>
+        <a href="#features" class="btn btn-secondary">See What's Included</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">50<span>+</span></div><div class="label">Businesses on autopilot</div></div>
+        <div class="hero-stat"><div class="num">24<span>/7</span></div><div class="label">AI availability</div></div>
+        <div class="hero-stat"><div class="num">48<span>h</span></div><div class="label">Setup time</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">What's Included</div>
+      <h2 class="section-title">Everything you need for €29/month</h2>
+      <p class="section-sub">Six powerful tools that keep your business running while you sleep.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#128172;</div>
+        <h3>AI Customer Chat</h3>
+        <p>Responds to WhatsApp, email, and web messages 24/7. Your customers get instant answers, even at 3 AM.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#128197;</div>
+        <h3>Smart Booking</h3>
+        <p>Customers book appointments online. Syncs automatically to your calendar. No more phone tag.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#128276;</div>
+        <h3>Auto Follow-Up</h3>
+        <p>Never forget to follow up with a lead or customer. AI sends the right message at the right time.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#128240;</div>
+        <h3>Social Media Posts</h3>
+        <p>3 AI-generated posts per week for your business. Stay visible without spending hours on content.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#128202;</div>
+        <h3>Monthly Report</h3>
+        <p>What worked, what didn't, and clear recommendations. Data-driven decisions made simple.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">&#128222;</div>
+        <h3>Priority Support</h3>
+        <p>WhatsApp direct line to your AI engineer. Questions answered, changes made — fast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Up and running in 48 hours</h2>
+      <p class="section-sub">Three simple steps. No technical knowledge needed.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Sign Up</h3>
+        <p>Takes 2 minutes. Tell us about your business and what you need.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>We Set Up Your AI</h3>
+        <p>Our team configures your AI assistant, booking system, and automations in 48 hours.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Sit Back</h3>
+        <p>Your AI handles messages, bookings, follow-ups, and social media — automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="roi-section">
+  <div class="container">
+    <div class="roi-card reveal">
+      <div class="section-tag">The Math</div>
+      <h2 class="section-title" style="margin-top:16px">Stop losing money every month</h2>
+      <p class="section-sub" style="max-width:600px;margin:12px auto 0">The average small business loses thousands from missed messages, forgotten follow-ups, and no online presence.</p>
+      <div class="roi-vs">
+        <div class="roi-box bad">
+          <div class="amount">-€2,000</div>
+          <div class="desc">Lost monthly from missed<br>opportunities & no follow-up</div>
+        </div>
+        <div class="roi-arrow">&#10132;</div>
+        <div class="roi-box good">
+          <div class="amount">€29</div>
+          <div class="desc">BusinessAutopilot<br>per month</div>
+        </div>
+      </div>
+      <div class="roi-result">That's a 68x return on investment</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <p class="section-sub">Start with a 7-day free trial. Cancel anytime.</p>
+    </div>
+    <div class="annual-toggle">
+      <span>Monthly</span>
+      <div class="toggle-switch" id="billingToggle" onclick="toggleBilling()"></div>
+      <span>Annual</span>
+      <span class="save-badge">2 months free</span>
+    </div>
+    <div class="pricing-grid">
+      <!-- SOLO -->
+      <div class="price-card reveal">
+        <div class="tier">Solo</div>
+        <div class="price"><span class="currency">€</span><span id="soloPrice">29</span><span class="period">/mo</span></div>
+        <div class="annual-price" id="soloAnnual">&nbsp;</div>
+        <div class="desc">Perfect for freelancers and single-location businesses.</div>
+        <ul class="price-features">
+          <li><span class="check">&#10003;</span> AI Customer Chat (24/7)</li>
+          <li><span class="check">&#10003;</span> Smart Booking System</li>
+          <li><span class="check">&#10003;</span> Auto Follow-Up</li>
+          <li><span class="check">&#10003;</span> 3 Social Posts / Week</li>
+          <li><span class="check">&#10003;</span> Monthly Report</li>
+          <li><span class="check">&#10003;</span> Priority WhatsApp Support</li>
+          <li><span class="check">&#10003;</span> 1 Business</li>
+        </ul>
+        <a href="https://revolut.me/yelfennir" class="btn btn-secondary">Start Free Trial</a>
+      </div>
+      <!-- GROWTH -->
+      <div class="price-card popular reveal">
+        <div class="popular-tag">Most Popular</div>
+        <div class="tier">Growth</div>
+        <div class="price"><span class="currency">€</span><span id="growthPrice">79</span><span class="period">/mo</span></div>
+        <div class="annual-price" id="growthAnnual">&nbsp;</div>
+        <div class="desc">For growing businesses that want more reach and insights.</div>
+        <ul class="price-features">
+          <li><span class="check">&#10003;</span> Everything in Solo</li>
+          <li><span class="check">&#10003;</span> Email Marketing Campaigns</li>
+          <li><span class="check">&#10003;</span> Analytics Dashboard</li>
+          <li><span class="check">&#10003;</span> Up to 3 Businesses</li>
+          <li><span class="check">&#10003;</span> Custom AI Training</li>
+          <li><span class="check">&#10003;</span> Review Management</li>
+        </ul>
+        <a href="https://revolut.me/yelfennir" class="btn btn-primary">Start Free Trial</a>
+      </div>
+      <!-- AGENCY -->
+      <div class="price-card reveal">
+        <div class="tier">Agency</div>
+        <div class="price"><span class="currency">€</span><span id="agencyPrice">199</span><span class="period">/mo</span></div>
+        <div class="annual-price" id="agencyAnnual">&nbsp;</div>
+        <div class="desc">For agencies and multi-location brands.</div>
+        <ul class="price-features">
+          <li><span class="check">&#10003;</span> Everything in Growth</li>
+          <li><span class="check">&#10003;</span> White-Label Solution</li>
+          <li><span class="check">&#10003;</span> Unlimited Businesses</li>
+          <li><span class="check">&#10003;</span> API Access</li>
+          <li><span class="check">&#10003;</span> Dedicated Account Manager</li>
+          <li><span class="check">&#10003;</span> Custom Integrations</li>
+        </ul>
+        <a href="https://revolut.me/yelfennir" class="btn btn-secondary">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">Businesses love autopilot mode</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"We used to miss half our messages on weekends. Now our AI answers everything instantly — bookings went up 40% in the first month."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div><div class="testimonial-name">Maria K.</div><div class="testimonial-role">Hair Salon Owner, Helsinki</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"The follow-up system alone paid for itself. We recovered 12 customers who would have forgotten about us. €29/month is nothing."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">J</div>
+          <div><div class="testimonial-name">Jari P.</div><div class="testimonial-role">Restaurant Owner, Tampere</div></div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"I don't have time for social media. Now my AI posts 3 times a week and customers say they see us everywhere. Incredible value."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div><div class="testimonial-name">Anna L.</div><div class="testimonial-role">Personal Trainer, Espoo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How does it work? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>We configure AI tools specifically for your business — your services, your tone, your schedule. Everything runs automatically once set up. You just review the monthly report and tell us if you want changes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What if I don't like it? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Cancel anytime, no contracts, no cancellation fees. We also offer a 7-day free trial so you can see the results before paying anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need technical knowledge? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Not at all. We handle everything — setup, configuration, maintenance, updates. You just run your business as usual. If you can use WhatsApp, you can use BusinessAutopilot.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can I try it first? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes! Every plan comes with a 7-day free trial. No credit card required. We'll set up your AI assistant and you can see it in action before committing.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What languages does it support? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Finnish, English, Swedish, and 20+ additional languages. Your AI assistant automatically detects the customer's language and responds accordingly.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card reveal">
+      <h2>Ready to put your business on autopilot?</h2>
+      <p>Start your 7-day free trial today. No credit card required. Setup in 48 hours.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/358466109064" class="btn btn-primary">Start Free Trial &rarr;</a>
+        <a href="https://revolut.me/yelfennir" class="btn btn-secondary">Subscribe Now</a>
+      </div>
+      <p class="cta-contact">Questions? Email <a href="mailto:yassinfennir@gmail.com">yassinfennir@gmail.com</a> or WhatsApp <a href="https://wa.me/358466109064">+358 46 6109064</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">Business<span>Autopilot</span></div>
+        <p>AI-powered business automation by Yassin El Fennir. Built in Finland, serving businesses worldwide.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="https://wa.me/358466109064">WhatsApp</a>
+          <a href="mailto:yassinfennir@gmail.com">Email</a>
+          <a href="https://elfennir.com">elfennir.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 BusinessAutopilot by Yassin El Fennir. All rights reserved. | +358 46 6109064</div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.querySelector('.nav-links').classList.remove('open'));
+});
+
+// Reveal on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// FAQ toggle
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// Billing toggle
+let annual=false;
+const prices={solo:[29,24],growth:[79,66],agency:[199,166]};
+function toggleBilling(){
+  annual=!annual;
+  document.getElementById('billingToggle').classList.toggle('active',annual);
+  document.getElementById('soloPrice').textContent=annual?prices.solo[1]:prices.solo[0];
+  document.getElementById('growthPrice').textContent=annual?prices.growth[1]:prices.growth[0];
+  document.getElementById('agencyPrice').textContent=annual?prices.agency[1]:prices.agency[0];
+  document.getElementById('soloAnnual').innerHTML=annual?'€'+prices.solo[1]*12+'/year (save €'+(prices.solo[0]*12-prices.solo[1]*12)+')':'&nbsp;';
+  document.getElementById('growthAnnual').innerHTML=annual?'€'+prices.growth[1]*12+'/year (save €'+(prices.growth[0]*12-prices.growth[1]*12)+')':'&nbsp;';
+  document.getElementById('agencyAnnual').innerHTML=annual?'€'+prices.agency[1]*12+'/year (save €'+(prices.agency[0]*12-prices.agency[1]*12)+')':'&nbsp;';
+}
+
+// Smooth number counter for hero stats
+function animateCounters(){
+  document.querySelectorAll('.hero-stat .num').forEach(el=>{
+    const text=el.textContent;
+    const match=text.match(/(\d+)/);
+    if(!match)return;
+    const target=parseInt(match[1]);
+    const suffix=text.replace(match[1],'');
+    let current=0;
+    const step=Math.ceil(target/30);
+    const timer=setInterval(()=>{
+      current+=step;
+      if(current>=target){current=target;clearInterval(timer)}
+      el.innerHTML=current+suffix.replace(/(\S)/,'<span>$1</span>');
+    },40);
+  });
+}
+setTimeout(animateCounters,500);
+</script>
+</body>
+</html>
